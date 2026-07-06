@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+
+.hero {
+  --gold: #c9a24b;
+  --gold-bright: #ecc887;
+  --gold-dim: rgba(201, 162, 75, 0.35);
+  --ivory: #f4f0e6;
+  --stone: #948c7e;
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh; /* fixes mobile browser chrome jump (address bar show/hide) */
+  min-height: 640px;
+  background: #07070a;
+  color: var(--ivory);
+  overflow: hidden;
+  font-family: "Manrope", sans-serif;
+  isolation: isolate;
+}
+
+/* ---------------- background image stack ---------------- */
+.hero-bg {
+  position: absolute;
+  inset: -3%;
+  z-index: 0;
+  transition: transform 0.4s ease-out;
+  will-change: transform;
+}
+
+.bg-slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  clip-path: inset(0 0 0 0);
+}
+.bg-slide.active {
+  opacity: 1;
+  z-index: 4;
+}
+.bg-slide.entering {
+  opacity: 1;
+  z-index: 3;
+}
+.bg-slide.queued {
+  opacity: 0;
+  z-index: 1;
+}
+.bg-slide.leaving {
+  opacity: 1;
+  z-index: 5;
+  animation: peelClip 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.bg-slide__img {
+  position: absolute;
+  inset: -6% -6%;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05) contrast(1.05);
+  animation: kenBurns 10s ease-in-out infinite alternate;
+}
+.bg-slide.leaving .bg-slide__img {
+  animation: kenBurns 10s ease-in-out infinite alternate, dim 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1) translateY(0); }
+  to   { transform: scale(1.12) translateY(-1.5%); }
+}
+@keyframes dim {
+  from { filter: saturate(1.05) contrast(1.05) brightness(1); }
+  to   { filter: saturate(0.9) contrast(1) brightness(0.72); }
+}
+@keyframes peelClip {
+  from { clip-path: inset(0 0 0% 0); }
+  to   { clip-path: inset(0 0 100% 0); }
+}
+
+/* paper-fold light line that travels with the peel */
+.fold {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  height: 70px;
+  top: -70px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(255, 244, 220, 0.55) 42%,
+    rgba(236, 200, 135, 0.85) 52%,
+    rgba(0, 0, 0, 0.55) 64%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  box-shadow: 0 22px 34px -8px rgba(0, 0, 0, 0.65);
+}
+.bg-slide.leaving .fold {
+  animation: foldMove 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes foldMove {
+  0%   { top: 0%; opacity: 1; }
+  6%   { opacity: 1; }
+  100% { top: 100%; opacity: 1; }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: linear-gradient(
+    100deg,
+    rgba(4, 4, 6, 0.92) 0%,
+    rgba(4, 4, 6, 0.72) 30%,
+    rgba(4, 4, 6, 0.28) 55%,
+    rgba(4, 4, 6, 0.15) 100%
+  );
+}
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 22%, transparent 68%, rgba(0, 0, 0, 0.65) 100%),
+    radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+/* ---------------- atmosphere ---------------- */
+.grain {
+  position: absolute;
+  inset: -50px;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 8s steps(8) infinite;
+}
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, -1%); }
+  50% { transform: translate(1%, 2%); }
+  75% { transform: translate(-1%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+
+.light-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: conic-gradient(
+    from 200deg at 82% 15%,
+    transparent 0deg, rgba(236, 200, 135, 0.12) 8deg, transparent 20deg,
+    transparent 60deg, rgba(236, 200, 135, 0.07) 68deg, transparent 82deg,
+    transparent 140deg, rgba(236, 200, 135, 0.09) 150deg, transparent 165deg,
+    transparent 360deg
+  );
+  filter: blur(6px);
+  opacity: 0.85;
+  transition: transform 0.4s ease-out;
+  will-change: transform;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+.particle {
+  position: absolute;
+  left: calc((var(--i) * 4.5%) + 2%);
+  bottom: -10px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  opacity: 0.4;
+  filter: blur(0.3px);
+  animation: floatUp calc(9s + (var(--i) * 0.6s)) linear infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.35; }
+  100% { transform: translateY(-108vh) translateX(18px); opacity: 0; }
+}
+
+/* ---------------- content ---------------- */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6vw;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  display: inline-block;
+}
+
+.text-box { margin-top: 1.6rem; min-height: 11rem; }
+
+.text-box h1 {
+  font-family: "Fraunces", serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--ivory);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.text-box .line {
+  width: 60px;
+  height: 2px;
+  margin: 1.1rem 0;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.text-box p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--stone);
+  max-width: 30em;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, filter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+
+.text-box.text-exit h1,
+.text-box.text-exit p,
+.text-box.text-exit .line {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(16px);
+}
+
+.indicators {
+  margin-top: 2.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  opacity: 0;
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+}
+.dot {
+  width: 26px;
+  height: 2px;
+  background: rgba(244, 240, 230, 0.22);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.4s ease;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--gold-bright);
+  transition: width 0.3s ease;
+}
+.dot.active::after { width: 100%; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reel-tag {
+  position: absolute;
+  bottom: 28px;
+  right: 40px;
+  z-index: 10;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 230, 0.55);
+  font-weight: 600;
+}
+.reel-tag b { color: var(--gold-bright); font-weight: 700; }
+
+/* ==========================================================================
+   TABLET (≤ 800px) — your existing breakpoint, kept + extended
+   ========================================================================== */
+@media (max-width: 800px) {
+  .hero { min-height: 560px; }
+
+  .hero-content { max-width: 100%; padding: 0 7vw; }
+  .text-box h1 { font-size: clamp(2rem, 8vw, 2.6rem); }
+  .text-box { min-height: 8.5rem; }
+
+  .reel-tag { right: 24px; bottom: 20px; }
+}
+
+/* ==========================================================================
+   MOBILE (≤ 480px) — phones
+   ========================================================================== */
+  @media (max-width: 480px) {
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+
+  .hero-content {
+    padding: 0 6vw;
+    justify-content: center;    /* CHANGED from flex-end — centers vertically */
+    align-items: center;
+    text-align: center;
+    padding-bottom: 3rem;       /* CHANGED — small buffer above dots, not a big push */
+  }
+
+  .eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.28em;
+    justify-content: center;
+  }
+
+  .text-box { margin-top: 1rem; min-height: 7rem; }
+
+  .text-box h1 {
+    font-size: clamp(1.7rem, 9vw, 2.2rem);
+    line-height: 1.12;
+  }
+
+  .text-box .line {
+    width: 44px;
+    margin: 0.85rem auto;
+  }
+
+  .text-box p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+  .indicators {
+    margin-top: 1.6rem;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+  .dot { width: 20px; }
+
+  .reel-tag {
+    bottom: 14px;
+    right: 6vw;
+    left: 6vw;
+    text-align: center;
+    font-size: 0.62rem;
+  }
+
+  .light-rays { opacity: 0.5; }
+  .grain { opacity: 0.035; }
+
+  .particle:nth-child(n + 9) { display: none; }
+}
+
+/* ==========================================================================
+   Very small phones (≤ 360px)
+   ========================================================================== */
+@media (max-width: 360px) {
+  .text-box h1 { font-size: 1.55rem; }
+  .text-box p { font-size: 0.86rem; }
+}
+
+/* ==========================================================================
+   Landscape phones (short viewport height) — hero can overflow otherwise
+   ========================================================================== */
+@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) {
+  .hero { min-height: 100svh; height: 100svh; }
+  .hero-content { justify-content: center; padding-bottom: 0; }
+  .text-box { min-height: 0; margin-top: 0.5rem; }
+  .indicators { margin-top: 1rem; }
+  .reel-tag { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

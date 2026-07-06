@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.movies-section {
+  --gold: #c9a24b;
+  --gold-bright: #ecc887;
+  --ivory: #f4f0e6;
+  --stone: #948c7e;
+  --charcoal: #131217;
+
+  background: #07070a;
+  color: var(--ivory);
+  font-family: "Manrope", sans-serif;
+  padding: 6rem 5vw 7rem;
+}
+
+.movies-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ---------- header ---------- */
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin: 0 0 0.8rem;
+}
+
+.section-title {
+  font-family: "Fraunces", serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  color: var(--ivory);
+  margin: 0;
+}
+
+.title-decorator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+.title-decorator .line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.title-decorator .line:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.title-decorator .diamond {
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
+/* ---------- grid ---------- */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 1100px) {
+  .movies-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 780px) {
+  .movies-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+}
+@media (max-width: 460px) {
+  .movies-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
+}
+
+/* ---------- card ---------- */
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.poster-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--charcoal);
+  box-shadow:
+    0 20px 40px -18px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(244, 240, 230, 0.06);
+  transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.movie-card:hover .poster-wrapper {
+  transform: translateY(-6px);
+  box-shadow:
+    0 30px 55px -18px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(201, 162, 75, 0.5),
+    0 0 40px -6px rgba(201, 162, 75, 0.25);
+}
+
+.movie-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  filter: saturate(1.05) contrast(1.03) brightness(0.94);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s ease;
+}
+
+.movie-card:hover .movie-poster {
+  transform: scale(1.08);
+  filter: saturate(1.1) contrast(1.05) brightness(0.8);
+}
+
+/* gradient overlay always present at the base for legibility,
+   intensifies + reveals tagline on hover */
+.poster-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.4rem;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 10, 0) 45%,
+    rgba(7, 7, 10, 0.55) 75%,
+    rgba(7, 7, 10, 0.92) 100%
+  );
+  opacity: 0.85;
+  transition: opacity 0.45s ease, background 0.45s ease;
+}
+
+.movie-card:hover .poster-overlay {
+  opacity: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 10, 0.05) 0%,
+    rgba(7, 7, 10, 0.35) 50%,
+    rgba(7, 7, 10, 0.95) 100%
+  );
+}
+
+.overlay-titles {
+  transform: translateY(8px);
+  opacity: 0.92;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.movie-card:hover .overlay-titles {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.poster-main-title {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: var(--ivory);
+  margin: 0 0 0.3rem;
+  letter-spacing: 0.01em;
+}
+
+.poster-tagline {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* thin gold frame line, appears on hover for a premium touch */
+.poster-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(236, 200, 135, 0);
+  border-radius: 3px;
+  pointer-events: none;
+  transition: border-color 0.45s ease;
+}
+.movie-card:hover .poster-wrapper::after {
+  border-color: rgba(236, 200, 135, 0.35);
+}
+
+/* ---------- meta below poster ---------- */
+.movie-info {
+  margin-top: 1rem;
+  padding: 0 0.1rem;
+}
+
+.info-title {
+  font-family: "Fraunces", serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--ivory);
+  margin: 0 0 0.35rem;
+  transition: color 0.35s ease;
+}
+.movie-card:hover .info-title {
+  color: var(--gold-bright);
+}
+
+.info-meta {
+  font-size: 0.82rem;
+  color: var(--stone);
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+.info-meta .bullet {
+  color: var(--gold);
+  margin: 0 0.4em;
+}
+
+/* ---------- footer CTA ---------- */
+.view-all-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
+
+.btn-view-all {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--ivory);
+  background: transparent;
+  border: 1px solid rgba(244, 240, 230, 0.3);
+  padding: 1rem 2.6rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.4s ease, color 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.4s ease;
+}
+.btn-view-all:hover {
+  border-color: var(--gold-bright);
+  color: #100d05;
+  background: var(--gold-bright);
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .movies-section * { transition: none !important; }
+}

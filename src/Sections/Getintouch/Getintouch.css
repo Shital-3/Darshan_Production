@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Contact Section Container
+   ========================================================================== */
+.contact-section {
+  --gold: #c9a24b;
+  --gold-light: #e0b864;
+  --gold-glow: rgba(201, 162, 75, 0.2);
+
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 6rem auto;
+  padding: 2rem;
+  background: #000000;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Left Column
+   ========================================================================== */
+.contact-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   Heading
+   ========================================================================== */
+.contact-left h1 {
+  font-family: "Playfair Display", "Georgia", serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  margin: 0 0 2rem;
+  color: var(--gold);
+
+  /* Cinematic Gold Glow */
+  text-shadow:
+    0 0 12px rgba(201, 162, 75, 0.2),
+    0 0 28px rgba(201, 162, 75, 0.12);
+}
+
+.contact-left h1 .accent {
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   Form
+   ========================================================================== */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  flex-grow: 1;
+  justify-content: center;
+}
+
+/* Inputs */
+.contact-form input {
+  width: 100%;
+  padding: 1.1rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: #000000;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+.contact-form input::placeholder {
+  color: #7a7a7a;
+}
+
+.contact-form input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 4px var(--gold-glow),
+    0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   Submit Button
+   ========================================================================== */
+.contact-form button {
+  cursor: pointer;
+  width: 100%;
+  padding: 1.1rem;
+  background: var(--gold);
+  border: none;
+  border-radius: 14px;
+  color: #111111;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-top: 0.5rem;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.3s ease;
+
+  /* Cinematic Glow */
+  box-shadow:
+    0 12px 30px rgba(201, 162, 75, 0.25),
+    0 0 35px rgba(201, 162, 75, 0.15);
+}
+
+.contact-form button:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 18px 40px rgba(201, 162, 75, 0.35),
+    0 0 45px rgba(201, 162, 75, 0.2);
+}
+
+.contact-form button:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Privacy Note
+   ========================================================================== */
+.privacy-note {
+  font-size: 0.85rem;
+  color: #7a7a7a;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Right Column
+   ========================================================================== */
+.contact-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 450px;
+}
+
+/* ==========================================================================
+   Directions Link
+   ========================================================================== */
+.directions-link {
+  align-self: flex-start;
+  text-decoration: none;
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.directions-link:hover {
+  color: var(--gold-light);
+
+  text-shadow:
+    0 0 15px rgba(201, 162, 75, 0.3),
+    0 0 30px rgba(201, 162, 75, 0.15);
+}
+
+/* ==========================================================================
+   Map Frame
+   ========================================================================== */
+.map-frame {
+  width: 100%;
+  flex-grow: 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(201, 162, 75, 0.08);
+}
+
+/* Map */
+.map-embed {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 14px;
+  display: block;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (min-width: 768px) {
+  .contact-section {
+    flex-direction: row;
+    padding: 2rem 4rem;
+    gap: 5rem;
+    align-items: stretch;
+  }
+
+  .contact-right {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-section {
+    margin: 4rem auto;
+    padding: 1.5rem;
+  }
+
+  .contact-left h1 {
+    font-size: 2rem;
+  }
+
+  .contact-right {
+    min-height: 350px;
+  }
+}

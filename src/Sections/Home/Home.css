@@ -1,0 +1,85 @@
+.home-hero-layer {
+  padding: 10rem 0 7rem 0;
+  /* Dark semi-transparent overlay combined with a sharp cinema-focused production set image */
+  background: linear-gradient(rgba(18, 20, 23, 0.75), rgba(18, 20, 23, 0.95)), 
+              url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1920') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.home-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+.home-eyebrow {
+  color: #eeae24;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.home-main-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.home-lead-text {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #dddddd;
+  margin-bottom: 2.5rem;
+}
+
+.home-cta-group {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.home-primary-btn {
+  background-color: #f84464;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.8rem 1.8rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.home-secondary-btn {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  padding: 0.8rem 1.8rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.home-primary-btn:hover { opacity: 0.95; }
+.home-secondary-btn:hover { border-color: #eeae24; color: #eeae24; }
+
+@media (max-width: 768px) {
+  .home-main-heading { font-size: 2.2rem; }
+  .home-hero-layer { padding: 8rem 0 5rem 0; }
+}
