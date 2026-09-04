@@ -7,16 +7,13 @@ A cinematic, fully responsive website built for **Darshan Productions**, a film/
 
 ---
 
-## 📸 Preview
+## 🌐 Live Demo
 
-<!-- Add screenshots here — hero section, founder section, mobile view -->
-![Hero Section](./screenshots/hero.png)
-![Founder Section](./screenshots/founder.png)
-![Mobile View](./screenshots/mobile.png)
+🚀 **Live Website:** [https://darshan-production.vercel.app/](https://darshan-production.vercel.app/)
 
 ---
 
-## 🚀 About the project
+## 🚀 About the Project
 
 Built as freelance frontend work for a real production house client — from component architecture to final responsive polish, translating a cinematic brand identity into a working website within a tight timeline.
 
@@ -38,8 +35,8 @@ Built as freelance frontend work for a real production house client — from com
 
 | Element | Value |
 |---|---|
-| Background (primary) | `#0d0d0d` |
-| Background (secondary) | `#22252a` |
+| Background (Primary) | `#0d0d0d` |
+| Background (Secondary) | `#22252a` |
 | Accent — Gold | `#ECC989`, `#eeae24` |
 | Accent — Crimson | `#f84464` |
 | Font — Headings | Playfair Display |
@@ -53,36 +50,18 @@ A dark, editorial palette paired with a serif display font for headings gives th
 
 | Category | Technology |
 |---|---|
-| Frontend | React (Vite) |
-| Styling | CSS, custom design tokens |
+| Frontend | React.js |
+| Build Tool | Vite |
+| Styling | CSS3, Custom Design Tokens |
 | Fonts | Google Fonts (Roboto, Playfair Display) |
-| Tooling | Vite dev server, Chrome DevTools for responsive debugging |
+| Deployment | Vercel |
+| Tooling | Vite Dev Server, Chrome DevTools |
 
 ---
 
 ## 🚀 Getting Started
 
-```bash
-npm install
-npm run dev
-```
-Open the URL Vite provides (usually `http://localhost:5173`).
+Clone the repository:
 
 ```bash
-npm run build      # production build
-npm run preview    # preview production build
-```
-
----
-
-## 🧭 What I learned building this
-
-- Translating a brand's visual identity into a consistent design system (colors, type scale, spacing)
-- Debugging real-world mobile responsiveness issues using Chrome DevTools
-- Handling `prefers-reduced-motion` and other accessibility considerations in animation-heavy UI
-- Working to a client brief and timeline as a freelance contributor
-
----
-
-## 👤 Author
-**Shital Nirmal** — [LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE) · [Email](mailto:YOUR-EMAIL@example.com)
+git clone https://github.com/Shital-3/Darshan_Production.git
